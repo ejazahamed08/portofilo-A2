@@ -71,6 +71,11 @@ body {
     padding-bottom: 5px;
 }
 
+.project-item h3 {
+    color: #2c3e50;
+    margin-bottom: 8px;
+}
+
 /* 
    6. SKILLS LIST 
    Removes the default bullets and styles them as modern little tags.
