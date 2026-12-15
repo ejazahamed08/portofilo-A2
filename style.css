@@ -82,6 +82,14 @@ body {
     margin-bottom: 8px;
 }
 
+.contact-details {
+    margin-top: 15px;
+}
+
+.contact-details p + p {
+    margin-top: 6px;
+}
+
 
 /* 
    6. SKILLS LIST 
