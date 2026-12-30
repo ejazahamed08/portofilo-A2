@@ -1,6 +1,6 @@
 /* =========================================================
    EJAZ AHAMED KHAN — SWISS GRID / ARCHITECTURAL DARK
-   Zero rounded pills, zero neon glows, strict 1px grid.
+   Top navigation bar, zero rounded pills, strict 1px grid.
    ========================================================= */
 
 :root {
@@ -48,84 +48,87 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Main Split-Pane Architectural Frame */
+/* Main Architectural Frame (Top Bar + Workspace) */
 .app-frame {
-  display: grid;
-  grid-template-columns: 270px 1fr;
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
 }
 
-/* Left Rail */
+/* Top Structural Bar */
 .rail {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  border-right: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: stretch;
+  border-bottom: 1px solid var(--line);
   background: var(--bg);
   position: sticky;
   top: 0;
-  height: 100vh;
+  z-index: 30;
 }
 
 .rail-cell {
-  padding: 24px 22px;
-  border-bottom: 1px solid var(--line);
+  padding: 12px 22px;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .mono-meta {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 8px;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.66rem;
   letter-spacing: 0.08em;
   color: var(--muted);
-  margin-bottom: 14px;
+  margin-bottom: 2px;
 }
 
 .accent-dot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   background: var(--accent);
   display: inline-block;
 }
 
 .identity-name {
   display: block;
-  font-size: 1.05rem;
+  font-size: 0.96rem;
   font-weight: 800;
   letter-spacing: -0.01em;
   color: var(--text);
   text-decoration: none;
-  margin-bottom: 4px;
+  line-height: 1.2;
 }
 
 .identity-sub {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.68rem;
   color: var(--muted);
 }
 
 .rail-nav {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
 }
 
 .rail-tab {
-  display: grid;
-  grid-template-columns: 32px 1fr auto;
+  display: flex;
   align-items: center;
+  justify-content: center;
+  gap: 9px;
   width: 100%;
-  padding: 18px 22px;
+  padding: 14px 16px;
   background: transparent;
   color: var(--muted);
   border: none;
-  border-bottom: 1px solid var(--line);
-  text-align: left;
+  border-right: 1px solid var(--line);
+  text-align: center;
   cursor: pointer;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   letter-spacing: 0.06em;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
@@ -138,7 +141,7 @@ html, body {
 .rail-tab.active {
   background: var(--surface);
   color: var(--text);
-  box-shadow: inset 3px 0 0 var(--accent);
+  box-shadow: inset 0 -2px 0 var(--accent);
 }
 
 .rail-tab.active .tab-num {
@@ -146,28 +149,29 @@ html, body {
 }
 
 .tab-key {
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   color: var(--muted);
   border: 1px solid var(--line);
   padding: 1px 5px;
 }
 
 .rail-footer {
-  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: stretch;
 }
 
 .rail-meta-row,
 .rail-toggle {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  padding: 12px 22px;
+  gap: 8px;
+  padding: 0 16px;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   letter-spacing: 0.06em;
   color: var(--muted);
-  border-bottom: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  white-space: nowrap;
 }
 
 .rail-toggle {
@@ -187,10 +191,11 @@ html, body {
   font-weight: 700;
 }
 
-/* Right Workspace */
+/* Main Workspace */
 .workspace {
   display: flex;
   flex-direction: column;
+  flex: 1;
   min-width: 0;
 }
 
@@ -200,12 +205,9 @@ html, body {
   justify-content: space-between;
   gap: 16px;
   padding: 0 28px;
-  height: 52px;
+  height: 44px;
   border-bottom: 1px solid var(--line);
-  background: var(--bg);
-  position: sticky;
-  top: 0;
-  z-index: 20;
+  background: var(--surface);
 }
 
 .strip-kicker {
@@ -823,37 +825,41 @@ html, body {
 }
 
 /* Responsive */
-@media (max-width: 1024px) {
-  .app-frame {
+@media (max-width: 1080px) {
+  .rail {
     grid-template-columns: 1fr;
+    position: static;
   }
 
-  .rail {
-    position: static;
-    height: auto;
+  .rail-cell {
     border-right: none;
     border-bottom: 1px solid var(--line);
   }
 
   .rail-nav {
-    display: grid;
     grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1px solid var(--line);
   }
 
   .rail-tab {
-    grid-template-columns: 1fr;
-    gap: 4px;
-    padding: 12px 14px;
-    border-right: 1px solid var(--line);
+    padding: 12px 10px;
   }
 
   .rail-tab:last-child {
     border-right: none;
   }
 
-  .tab-key,
-  .rail-footer {
+  .tab-key {
     display: none;
+  }
+
+  .rail-footer {
+    justify-content: space-between;
+  }
+
+  .rail-meta-row,
+  .rail-toggle {
+    padding: 10px 16px;
   }
 
   .hero-grid,
@@ -899,6 +905,10 @@ html, body {
 @media (max-width: 640px) {
   .rail-nav {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .rail-tab {
+    border-bottom: 1px solid var(--line);
   }
 
   .top-strip {
