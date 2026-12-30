@@ -1,96 +1,312 @@
 <!DOCTYPE html>
-<!-- The html tag tells the browser that this is an HTML document. The lang attribute sets the language to English. -->
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-    <!-- Meta tags provide information to the browser. This one ensures characters like symbols display correctly. -->
-    <meta charset="UTF-8">
-    <!-- This meta tag ensures your website shrinks and expands to fit mobile phone screens properly. -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ejaz Ahamed Khan - Portfolio</title>
-    
-    <!-- This links our HTML file to our CSS file so the browser knows where to find the styles. -->
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejaz Ahamed Khan — Portfolio</title>
+  <meta name="description" content="Portfolio of Ejaz Ahamed Khan, first-year B.Tech Computer Science student at Newton School of Technology, Bengaluru.">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
 
-    <!-- The header section usually contains introductory content like your name and title. -->
-    <header class="hero-section">
-        <div class="container">
-            <h1>Ejaz Ahamed Khan</h1>
-            <p class="subtitle">Computer Science Student & Aspiring Software Engineer</p>
+  <!-- Top Navigation -->
+  <nav class="navbar" aria-label="Primary navigation">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>ejaz.dev</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#background" class="nav-link">Education</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <button id="cmdTrigger" class="icon-btn cmd-btn" type="button" aria-label="Open command palette">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span>Quick Jump</span>
+          <kbd>&#8984;K</kbd>
+        </button>
+
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle Dark/Light mode">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top" class="page-shell">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="status-pill">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>B.Tech CS &middot; Newton School of Technology, Bengaluru</span>
         </div>
-    </header>
+        <h1>Ejaz Ahamed Khan</h1>
+        <p class="hero-lead">
+          First-year Computer Science undergraduate building interactive AI tools, machine learning workflows, and Python utilities—working toward becoming an AI &amp; software engineer.
+        </p>
 
-    <!-- The main tag wraps the core content of your page. -->
-    <main class="container">
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary">Explore Projects</a>
+          <button type="button" class="btn btn-secondary" data-copy="ejazahamed08@gmail.com" data-copy-label="Email">
+            Copy Email
+          </button>
+          <a href="https://github.com/ejazahamed08" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+            GitHub &nearr;
+          </a>
+        </div>
 
-        <!-- Sections divide your webpage into logical parts. -->
-        <section id="about" class="card">
-            <h2>About Me</h2>
-            <p>I am a first-year student at Newton School of Technology, Bangalore. I am passionate about programming and aspiring to become an engineer at Anthropic.</p>
-        </section>
+        <div class="hero-metrics" aria-label="Quick highlights">
+          <div class="metric-item">
+            <span class="metric-value">6</span>
+            <span class="metric-label">Featured Builds</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value">16</span>
+            <span class="metric-label">GitHub Repos</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value">2030</span>
+            <span class="metric-label">B.Tech Cohort</span>
+          </div>
+        </div>
+      </div>
 
-        <section id="skills" class="card">
-            <h2>Technical Skills</h2>
-            <!-- A bulleted list (unordered list) for your skills -->
-            <ul class="skills-list">
-                <li>Python</li>
-                <li>Pandas</li>
-                <li>Scikit-Learn</li>
-                <li>HTML</li>
-                <li>CSS</li>
-            </ul>
-        </section>
+      <!-- Interactive Developer Card -->
+      <div class="terminal-card" aria-label="Interactive developer profile viewer">
+        <div class="terminal-header">
+          <div class="traffic-lights" aria-hidden="true">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+          <div class="terminal-tabs" role="tablist" aria-label="Profile code tabs">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="about">about.json</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="stack">stack.py</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="links">links.sh</button>
+          </div>
+        </div>
+        <div class="terminal-body">
+          <pre id="terminalCode" class="code-block"></pre>
+        </div>
+      </div>
+    </section>
 
-        <section id="projects" class="card">
-            <h2>Projects</h2>
-            <div class="project-item">
-                <h3>LLM Pipeline Explorer</h3>
-                <p>An interactive web application for exploring and visualizing LLM pipelines.</p>
-                <a href="https://llm-pipeline-explorer-5tj6a9snd-alec-50dc.vercel.app/" target="_blank" rel="noopener noreferrer" class="button">View Project</a>
+    <!-- Projects Section -->
+    <section id="projects" class="section-block">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Selected Work</span>
+          <h2>Projects</h2>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Filter projects by category">
+          <button type="button" class="filter-pill active" data-filter="all">All <span class="count">6</span></button>
+          <button type="button" class="filter-pill" data-filter="ai-ml">AI &amp; ML <span class="count">2</span></button>
+          <button type="button" class="filter-pill" data-filter="web">Web <span class="count">1</span></button>
+          <button type="button" class="filter-pill" data-filter="python">Python &amp; CLI <span class="count">4</span></button>
+        </div>
+      </div>
+
+      <div id="activeSkillBanner" class="active-skill-banner" hidden>
+        <span id="activeSkillText"></span>
+        <button type="button" id="clearSkillFilter" class="clear-btn">Clear filter</button>
+      </div>
+
+      <div id="projectsGrid" class="projects-grid"></div>
+    </section>
+
+    <!-- Interactive Skills Section -->
+    <section id="skills" class="section-block">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Capabilities</span>
+          <h2>Technical Skills</h2>
+        </div>
+        <p class="section-hint">Click any skill to filter matching projects above.</p>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h3>Languages</h3>
+          <div class="chip-wrap">
+            <button type="button" class="skill-chip" data-skill="Python">Python</button>
+            <button type="button" class="skill-chip" data-skill="SQL">SQL</button>
+            <button type="button" class="skill-chip" data-skill="HTML">HTML</button>
+            <button type="button" class="skill-chip" data-skill="CSS">CSS</button>
+            <button type="button" class="skill-chip" data-skill="JavaScript">JavaScript</button>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h3>ML &amp; Data Science</h3>
+          <div class="chip-wrap">
+            <button type="button" class="skill-chip" data-skill="NumPy">NumPy</button>
+            <button type="button" class="skill-chip" data-skill="Pandas">Pandas</button>
+            <button type="button" class="skill-chip" data-skill="Scikit-learn">Scikit-learn</button>
+            <button type="button" class="skill-chip" data-skill="Transformers.js">Transformers.js</button>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h3>Media, OCR &amp; Visualization</h3>
+          <div class="chip-wrap">
+            <button type="button" class="skill-chip" data-skill="OpenCV">OpenCV</button>
+            <button type="button" class="skill-chip" data-skill="Pillow">Pillow</button>
+            <button type="button" class="skill-chip" data-skill="PyTesseract">PyTesseract</button>
+            <button type="button" class="skill-chip" data-skill="Plotly.js">Plotly.js</button>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h3>Tools &amp; Platforms</h3>
+          <div class="chip-wrap">
+            <button type="button" class="skill-chip" data-skill="Git">Git &amp; GitHub</button>
+            <button type="button" class="skill-chip" data-skill="Vercel">Vercel</button>
+            <button type="button" class="skill-chip" data-skill="Kaggle">Kaggle</button>
+            <button type="button" class="skill-chip" data-skill="CLI">CLI / FFmpeg</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Profiles Bento -->
+    <section id="background" class="section-block">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Background</span>
+          <h2>Education &amp; Profiles</h2>
+        </div>
+      </div>
+
+      <div class="bento-two">
+        <div class="surface-card">
+          <div class="edu-top">
+            <div>
+              <h3>Newton School of Technology (S-VYASA)</h3>
+              <p class="muted">B.Tech in Computer Science &amp; Engineering &middot; Bengaluru</p>
             </div>
-            <div class="project-item">
-                <h3>Employee Attrition (Kaggle)</h3>
-                <p>A Kaggle data science notebook analyzing and modeling employee attrition.</p>
-                <a href="https://www.kaggle.com/code/ejazahamed/employee-attrition" target="_blank" rel="noopener noreferrer" class="button">View Notebook</a>
+            <span class="year-badge">2026 &ndash; 2030</span>
+          </div>
+          <p class="edu-note">First-year undergraduate (Semester 1 in progress), focusing on Python programming, data structures, machine learning fundamentals, and applied engineering projects.</p>
+          <div class="score-row">
+            <div class="score-box">
+              <span class="score-label">Class 12</span>
+              <span class="score-val">85%</span>
             </div>
-            <div class="project-item">
-                <h3>Worksheet 12A: Log File Parser &amp; Categorizer</h3>
-                <p>A Python log-processing script that reads application logs and separates entries by severity level (INFO, DEBUG, WARNING, ERROR) into dedicated output files.</p>
-                <a href="https://github.com/ejazahamed08/worksheet_12a" target="_blank" rel="noopener noreferrer" class="button">View Repository</a>
+            <div class="score-box">
+              <span class="score-label">Class 10</span>
+              <span class="score-val">89%</span>
             </div>
-            <div class="project-item">
-                <h3>Worksheet 13A: Media Format Converter &amp; QR Code Generator</h3>
-                <p>A multimedia and CLI automation exercise converting video and image assets across formats (MP4, MKV, AVI, MPEG, GIF, PNG, JPEG) and generating QR codes with qrencode.</p>
-                <a href="https://github.com/ejazahamed08/worksheet13aejaz" target="_blank" rel="noopener noreferrer" class="button">View Repository</a>
-            </div>
-            <div class="project-item">
-                <h3>Worksheet 13B-1: Video-to-GIF Converter &amp; Image Processor</h3>
-                <p>A Python media-processing script using OpenCV and Pillow to downsample, resize, color-quantize, and export MP4 video frames into an optimized animated GIF.</p>
-                <a href="https://github.com/ejazahamed08/SNAILEC13" target="_blank" rel="noopener noreferrer" class="button">View Repository</a>
-            </div>
-            <div class="project-item">
-                <h3>Worksheet 13B-2: Turtle-to-PNG Exporter &amp; Receipt OCR</h3>
-                <p>A Python utilities project combining Turtle vector drawing export to PNG via EPS and Pillow with receipt text extraction using Tesseract OCR (pytesseract).</p>
-                <a href="https://github.com/ejazahamed08/SNAILEC13-2-lib" target="_blank" rel="noopener noreferrer" class="button">View Repository</a>
-            </div>
-        </section>
+          </div>
+        </div>
 
-        <section id="contact" class="card">
-            <h2>Get in Touch</h2>
-            <p>I am currently open to networking and learning opportunities.</p>
-            <div class="contact-details">
-                <p><strong>Phone:</strong> 9363738004</p>
-                <p><strong>Email:</strong> ejazahamed08@gmail.com</p>
+        <div class="surface-card profiles-card">
+          <h3>Coding &amp; Competition Profiles</h3>
+          <div class="profile-links">
+            <a href="https://github.com/ejazahamed08" target="_blank" rel="noopener noreferrer" class="profile-row">
+              <div>
+                <strong>GitHub</strong>
+                <span class="muted">@ejazahamed08 &middot; 16 public repos</span>
+              </div>
+              <span class="arrow">&nearr;</span>
+            </a>
+            <a href="https://www.kaggle.com/ejazahamed" target="_blank" rel="noopener noreferrer" class="profile-row">
+              <div>
+                <strong>Kaggle</strong>
+                <span class="muted">@ejazahamed &middot; ML notebooks &amp; datasets</span>
+              </div>
+              <span class="arrow">&nearr;</span>
+            </a>
+            <a href="https://codeforces.com/profile/Ejaz_Ahamed" target="_blank" rel="noopener noreferrer" class="profile-row">
+              <div>
+                <strong>Codeforces</strong>
+                <span class="muted">Ejaz_Ahamed &middot; Algorithmic practice</span>
+              </div>
+              <span class="arrow">&nearr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-block">
+      <div class="contact-card">
+        <div>
+          <span class="eyebrow">Get in Touch</span>
+          <h2>Let's connect and build.</h2>
+          <p class="muted">Open to student collaborations, hackathons, open-source contributions, and engineering opportunities.</p>
+        </div>
+        <div class="contact-actions">
+          <div class="contact-row">
+            <div>
+              <span class="contact-label">Email</span>
+              <a href="mailto:ejazahamed08@gmail.com" class="contact-value">ejazahamed08@gmail.com</a>
             </div>
-        </section>
+            <button type="button" class="mini-copy" data-copy="ejazahamed08@gmail.com" data-copy-label="Email">Copy</button>
+          </div>
+          <div class="contact-row">
+            <div>
+              <span class="contact-label">Phone</span>
+              <span class="contact-value">+91 93637 38004</span>
+            </div>
+            <button type="button" class="mini-copy" data-copy="+91 93637 38004" data-copy-label="Phone number">Copy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
-    </main>
+  <footer class="site-footer">
+    <p>&copy; 2026 Ejaz Ahamed Khan &middot; Built with vanilla HTML, CSS &amp; JS</p>
+  </footer>
 
-    <!-- The footer goes at the very bottom of the page. -->
-    <footer>
-        <p>&copy; 2026 Ejaz Ahamed Khan. All rights reserved.</p>
-    </footer>
+  <!-- Project Detail Modal -->
+  <div id="projectModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <span id="modalCategory" class="modal-kicker"></span>
+          <h3 id="modalTitle"></h3>
+        </div>
+        <button id="closeModal" class="icon-btn" type="button" aria-label="Close project details">&times;</button>
+      </div>
+      <p id="modalSummary" class="modal-summary"></p>
+      <div class="modal-section">
+        <h4>Key Technical Details</h4>
+        <ul id="modalHighlights" class="modal-list"></ul>
+      </div>
+      <div class="modal-section">
+        <h4>Tech Stack</h4>
+        <div id="modalTags" class="tag-row"></div>
+      </div>
+      <div id="modalLinks" class="modal-actions"></div>
+    </div>
+  </div>
 
+  <!-- Command Palette Modal (Cmd/Ctrl + K) -->
+  <div id="cmdModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-label="Quick navigation command palette">
+    <div class="cmd-panel">
+      <div class="cmd-input-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="cmdInput" type="text" placeholder="Jump to a project, section, or action..." autocomplete="off">
+        <kbd>ESC</kbd>
+      </div>
+      <ul id="cmdList" class="cmd-list" role="listbox"></ul>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
 </body>
 </html>
